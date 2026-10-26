@@ -13,10 +13,24 @@ export default function Preloader() {
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
+    // Hard fallback to ensure preloader ALWAYS dismisses even on slow devices/hydration hiccups
+    const safetyTimer = setTimeout(() => {
+      setCount(100);
+      setDone(true);
+      document.body.style.overflow = "";
+    }, 2000);
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(100);
-      const t = setTimeout(() => setDone(true), 250);
-      return () => clearTimeout(t);
+      const t = setTimeout(() => {
+        setDone(true);
+        document.body.style.overflow = "";
+      }, 250);
+      return () => {
+        clearTimeout(t);
+        clearTimeout(safetyTimer);
+        document.body.style.overflow = "";
+      };
     }
 
     let raf;
@@ -27,13 +41,21 @@ export default function Preloader() {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
       setCount(Math.round(eased * 100));
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else endTimer = setTimeout(() => setDone(true), 420);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        endTimer = setTimeout(() => {
+          setDone(true);
+          document.body.style.overflow = "";
+        }, 420);
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(endTimer);
+      clearTimeout(safetyTimer);
+      document.body.style.overflow = "";
     };
   }, []);
 

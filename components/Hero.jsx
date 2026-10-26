@@ -9,7 +9,9 @@ import CountUp from "./CountUp";
 import Annotate from "./Annotate";
 import MagneticButton from "./MagneticButton";
 import { burst } from "./ConfettiButton";
+import FloatingPurpleStars, { PurpleStarIcon } from "./FloatingPurpleStars";
 import CssStarfield from "./CssStarfield";
+import Particles from "./Particles";
 
 const container = {
   hidden: {},
@@ -29,6 +31,12 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden px-4 pt-28 xs:px-5 sm:px-6 md:pt-40 lg:px-8 3xl:px-12 3xl:pt-48">
       {/* Exact CSS Parallax Starfield with #stars, #stars2, #stars3 & continuous shooting stars */}
       <CssStarfield />
+
+      {/* Active 60fps continuous moving cosmic stardust particles */}
+      <Particles className="pointer-events-none absolute inset-0 z-[1] h-full w-full select-none" />
+
+      {/* Continuously moving and rotating purple 4-point sparkle stars matching user reference */}
+      <FloatingPurpleStars />
 
       <motion.div
         variants={container}
@@ -55,11 +63,11 @@ export default function Hero() {
             <span>Anand</span>
             <span
               aria-hidden
-              className="inline-flex animate-spin-slow items-center justify-center text-iris-500 drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]"
+              className="inline-flex items-center justify-center animate-float"
             >
-              <svg className="h-[0.55em] w-[0.55em]" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" />
-              </svg>
+              <span className="inline-flex animate-spin-slow items-center justify-center text-[#a855f7] drop-shadow-[0_0_18px_rgba(168,85,247,0.95)]">
+                <PurpleStarIcon className="h-[0.62em] w-[0.62em]" />
+              </span>
             </span>
             <span>Sharma</span>
           </span>

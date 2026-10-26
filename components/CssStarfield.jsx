@@ -76,7 +76,7 @@ export default function CssStarfield() {
           height: 1px;
           background: transparent;
           box-shadow: ${USER_STARS_1};
-          animation: animStar 30s linear infinite;
+          animation: animStar 18s linear infinite;
           will-change: transform;
         }
         #stars:after {
@@ -98,7 +98,7 @@ export default function CssStarfield() {
           height: 2px;
           background: transparent;
           box-shadow: ${stars2Shadows};
-          animation: animStar 55s linear infinite;
+          animation: animStar 28s linear infinite;
           will-change: transform;
         }
         #stars2:after {
@@ -121,7 +121,7 @@ export default function CssStarfield() {
           border-radius: 50%;
           background: transparent;
           box-shadow: ${stars3Shadows};
-          animation: animStar 85s linear infinite;
+          animation: animStar 40s linear infinite;
           will-change: transform;
         }
         #stars3:after {

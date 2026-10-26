@@ -286,9 +286,27 @@ function Card({ p, index, accent }) {
         }}
       />
 
-      {/* ————— Full HD Crystal-Clear Screenshot Container ————— */}
+      {/* ————— Full HD Crystal-Clear Screenshot / Video Container ————— */}
       <div className="relative aspect-[16/8.8] w-full overflow-hidden bg-[#06070c] border-b border-white/[0.08]">
-        {p.image ? (
+        {p.video ? (
+          <video
+            src={p.video}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            ref={(el) => {
+              if (el) {
+                el.muted = true;
+                el.defaultMuted = true;
+                const playPromise = el.play();
+                if (playPromise !== undefined) playPromise.catch(() => {});
+              }
+            }}
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        ) : p.image ? (
           <Image
             src={p.image}
             alt={`${p.title} HD screenshot`}
@@ -320,6 +338,15 @@ function Card({ p, index, accent }) {
           <span className="font-mono text-xs text-white/80 font-medium">
             {p.year}
           </span>
+          {p.video && (
+            <>
+              <span className="text-white/30">•</span>
+              <span className="flex items-center gap-1 font-mono text-[11px] text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Walkthrough
+              </span>
+            </>
+          )}
         </div>
 
         {/* Live indicator pill on top right */}

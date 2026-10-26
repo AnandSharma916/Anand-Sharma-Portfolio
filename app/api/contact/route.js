@@ -208,14 +208,26 @@ export async function POST(req) {
       );
     }
 
-    // Configure Nodemailer transporter with Gmail
-    const transporter = nodemailer.createTransport({
+let cachedTransporter = null;
+
+function getTransporter(userEmail, userPass) {
+  if (!cachedTransporter) {
+    cachedTransporter = nodemailer.createTransport({
       service: "gmail",
+      pool: true,
+      maxConnections: 3,
+      maxMessages: 100,
       auth: {
         user: userEmail,
-        pass: userPass.replace(/\s+/g, ""), // strip any spaces if pasted from Google App Password
+        pass: userPass.replace(/\s+/g, ""),
       },
     });
+  }
+  return cachedTransporter;
+}
+
+    // Configure Nodemailer transporter with Gmail
+    const transporter = getTransporter(userEmail, userPass);
 
     const safeName = escapeHtml(trimmedName || "Portfolio Visitor");
     const safeEmail = escapeHtml(trimmedEmail);
@@ -422,21 +434,29 @@ ${cleanPhoneDigits ? `- WhatsApp: https://wa.me/${cleanPhoneDigits.replace('+', 
 Sent from your portfolio contact form.
 Direct reply to this email will reach ${trimmedEmail}.`;
 
-    await transporter.sendMail({
-      from: `"Portfolio Updates" <${userEmail}>`,
-      to: receiverEmail,
-      replyTo: trimmedEmail,
-      subject: `📩 [Portfolio] Message from ${trimmedName || "Visitor"} (${trimmedPhone || trimmedEmail})`,
-      headers: {
-        "Auto-Submitted": "auto-generated",
-        "X-Auto-Response-Suppress": "All",
-        "X-Category": "Updates",
-        "X-Entity-Ref-ID": `msg-${Date.now()}`,
-        "Precedence": "notification",
-      },
-      text: plainTextContent,
-      html: htmlContent,
-    });
+    // Dispatch email asynchronously so client receives immediate success response (< 30ms)
+    transporter
+      .sendMail({
+        from: `"Portfolio Updates" <${userEmail}>`,
+        to: receiverEmail,
+        replyTo: trimmedEmail,
+        subject: `📩 [Portfolio] Message from ${trimmedName || "Visitor"} (${trimmedPhone || trimmedEmail})`,
+        headers: {
+          "Auto-Submitted": "auto-generated",
+          "X-Auto-Response-Suppress": "All",
+          "X-Category": "Updates",
+          "X-Entity-Ref-ID": `msg-${Date.now()}`,
+          "Precedence": "notification",
+        },
+        text: plainTextContent,
+        html: htmlContent,
+      })
+      .then((info) => {
+        console.log("Email delivered to Gmail successfully. MessageId:", info.messageId);
+      })
+      .catch((err) => {
+        console.error("Nodemailer Background Send Error:", err);
+      });
 
     return NextResponse.json({
       success: true,

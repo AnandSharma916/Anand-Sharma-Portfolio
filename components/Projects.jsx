@@ -93,6 +93,60 @@ export default function Projects() {
   );
 }
 
+function ProjectVideo({ src, poster }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Browser autoplay policy requires muted on the DOM property
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const playVideo = () => {
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
+      }
+    };
+
+    playVideo();
+
+    // Auto-play when scrolled into viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playVideo();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      poster={poster}
+      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+  );
+}
+
 function Project({ p, index, accent }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
@@ -113,7 +167,7 @@ function Project({ p, index, accent }) {
       ref={ref}
       className="group grid items-center gap-6 xs:gap-7 md:grid-cols-12 md:gap-12 3xl:gap-16"
     >
-      {/* ————— screenshot ————— */}
+      {/* ————— screenshot / video ————— */}
       <motion.a
         {...slide(dx * dir)}
         href={p.demo || "#"}
@@ -123,8 +177,10 @@ function Project({ p, index, accent }) {
           flip ? "md:order-2" : "md:order-1"
         }`}
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
-          {p.image ? (
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#090a12]">
+          {p.video ? (
+            <ProjectVideo src={p.video} poster={p.image} />
+          ) : p.image ? (
             <Image
               src={p.image}
               alt={`${p.title} screenshot`}
@@ -140,12 +196,20 @@ function Project({ p, index, accent }) {
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-          {p.featured && (
-            <span className="absolute right-4 top-4 flex items-center gap-1 rounded-full border border-white/[0.18] bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur">
-              <Star size={11} fill="currentColor" /> Featured
-            </span>
-          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+          <div className="absolute right-4 top-4 flex items-center gap-2">
+            {p.video && (
+              <span className="flex items-center gap-1.5 rounded-full border border-white/[0.2] bg-black/60 px-2.5 py-1 text-xs font-mono font-medium text-white backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Walkthrough
+              </span>
+            )}
+            {p.featured && (
+              <span className="flex items-center gap-1 rounded-full border border-white/[0.18] bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur">
+                <Star size={11} fill="currentColor" /> Featured
+              </span>
+            )}
+          </div>
         </div>
       </motion.a>
 

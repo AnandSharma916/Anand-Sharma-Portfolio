@@ -4,6 +4,7 @@ import CommandPalette from "@/components/CommandPalette";
 import HireMeModal from "@/components/HireMeModal";
 import CursorGlow from "@/components/CursorGlow";
 import ScrollProgress from "@/components/ScrollProgress";
+import Particles from "@/components/Particles";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
@@ -20,6 +21,7 @@ import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import FloatingSocialDock from "@/components/FloatingSocialDock";
 
 export default function Home() {
   return (
@@ -29,8 +31,10 @@ export default function Home() {
       <CommandPalette />
       <HireMeModal />
       <WhatsAppButton />
+      <FloatingSocialDock />
       <div className="aurora" />
       <div className="grid-tex" />
+      <Particles />
       <CursorGlow />
       <ScrollProgress />
 
