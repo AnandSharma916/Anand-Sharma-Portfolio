@@ -27,7 +27,7 @@ export const metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "Anand Sharma is a Full Stack Developer & MERN specialist based in New Delhi, India. 1.5+ years experience building performant, responsive web apps with React.js, Next.js, and Node.js.",
+    "Anand Sharma is a Full Stack Developer & MERN specialist based in New Delhi, India. 2+ years experience building performant, responsive web apps with React.js, Next.js, and Node.js.",
   keywords: [
     "Anand Sharma",
     "Anand Sharma Portfolio",
@@ -61,7 +61,7 @@ export const metadata = {
     siteName: `${profile.name} Portfolio`,
     title: `${profile.name} — Full Stack Developer & MERN Specialist`,
     description:
-      "Full Stack Developer with 1.5+ years of experience building fast, responsive web applications with React.js, Next.js, and the MERN stack.",
+      "Full Stack Developer with 2+ years of experience building fast, responsive web applications with React.js, Next.js, and the MERN stack.",
     images: [
       {
         url: "/Anand-Sharma.webp",

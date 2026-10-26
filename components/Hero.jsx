@@ -26,13 +26,13 @@ const item = {
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden px-4 pt-28 xs:px-5 sm:px-6 md:pt-40 lg:px-8 3xl:px-12 3xl:pt-48">
-      {/* local glow accent behind the headline */}
+      {/* subtle local glow accent behind the headline */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-24 h-[min(46rem,150vw)] w-[min(46rem,150vw)] -translate-x-1/2 rounded-full opacity-40 blur-[80px] sm:blur-[110px]"
+        className="pointer-events-none absolute left-1/2 top-24 h-[min(46rem,150vw)] w-[min(46rem,150vw)] -translate-x-1/2 rounded-full opacity-25 blur-[90px] sm:blur-[120px]"
         style={{
           background:
-            "conic-gradient(from 140deg, rgba(109,124,255,0.4), rgba(91,124,250,0.38), rgba(168,85,247,0.4), rgba(109,124,255,0.4))",
+            "conic-gradient(from 140deg, rgba(14,165,233,0.35), rgba(99,102,241,0.25), rgba(168,85,247,0.3), rgba(14,165,233,0.35))",
           maskImage: "radial-gradient(circle, black 30%, transparent 70%)",
         }}
       />

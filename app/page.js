@@ -20,6 +20,7 @@ import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import StarryBackground from "@/components/StarryBackground";
 
 export default function Home() {
   return (
@@ -29,7 +30,7 @@ export default function Home() {
       <CommandPalette />
       <HireMeModal />
       <WhatsAppButton />
-      <div className="aurora" />
+      <StarryBackground />
       <div className="grid-tex" />
       <CursorGlow />
       <ScrollProgress />
