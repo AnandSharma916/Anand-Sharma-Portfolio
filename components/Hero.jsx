@@ -51,7 +51,18 @@ export default function Hero() {
           variants={item}
           className="mt-6 font-display text-[clamp(2rem,8.6vw,7rem)] font-extrabold leading-[0.95] tracking-tight sm:mt-8 sm:leading-[0.92] 3xl:text-[clamp(7rem,5.5vw,8.75rem)]"
         >
-          <span className="block text-ink">{profile.name}</span>
+          <span className="inline-flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 text-ink">
+            <span>Anand</span>
+            <span
+              aria-hidden
+              className="inline-flex animate-spin-slow items-center justify-center text-iris-500 drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]"
+            >
+              <svg className="h-[0.55em] w-[0.55em]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" />
+              </svg>
+            </span>
+            <span>Sharma</span>
+          </span>
           <span className="gradient-text block">
             <Annotate type="underline" color="#a855f7" strokeWidth={3} delay={1000}>
               builds the web.

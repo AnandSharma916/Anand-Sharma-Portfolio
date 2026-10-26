@@ -69,16 +69,21 @@ export default function CssStarfield() {
       {/* Embedded CSS for the exact #stars, #stars2, #stars3 parallax animation */}
       <style>{`
         #stars {
+          position: absolute;
+          top: 0;
+          left: 0;
           width: 1px;
           height: 1px;
           background: transparent;
           box-shadow: ${USER_STARS_1};
-          animation: animStar 50s linear infinite;
+          animation: animStar 30s linear infinite;
+          will-change: transform;
         }
         #stars:after {
           content: " ";
           position: absolute;
           top: 2000px;
+          left: 0;
           width: 1px;
           height: 1px;
           background: transparent;
@@ -86,16 +91,21 @@ export default function CssStarfield() {
         }
 
         #stars2 {
+          position: absolute;
+          top: 0;
+          left: 0;
           width: 2px;
           height: 2px;
           background: transparent;
           box-shadow: ${stars2Shadows};
-          animation: animStar 100s linear infinite;
+          animation: animStar 55s linear infinite;
+          will-change: transform;
         }
         #stars2:after {
           content: " ";
           position: absolute;
           top: 2000px;
+          left: 0;
           width: 2px;
           height: 2px;
           background: transparent;
@@ -103,17 +113,22 @@ export default function CssStarfield() {
         }
 
         #stars3 {
+          position: absolute;
+          top: 0;
+          left: 0;
           width: 3px;
           height: 3px;
           border-radius: 50%;
           background: transparent;
           box-shadow: ${stars3Shadows};
-          animation: animStar 150s linear infinite;
+          animation: animStar 85s linear infinite;
+          will-change: transform;
         }
         #stars3:after {
           content: " ";
           position: absolute;
           top: 2000px;
+          left: 0;
           width: 3px;
           height: 3px;
           border-radius: 50%;

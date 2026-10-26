@@ -155,6 +155,15 @@ export default function RootLayout({ children }) {
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <head>
+        {/* Explicit Canonical Tag & Canonical Image Tags */}
+        <link rel="canonical" href="https://anand-sharma-portfolio.vercel.app" />
+        <meta property="og:image" content="https://anand-sharma-portfolio.vercel.app/Anand-Sharma.webp" />
+        <meta property="og:image:secure_url" content="https://anand-sharma-portfolio.vercel.app/Anand-Sharma.webp" />
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Anand Sharma — Full Stack Developer" />
+        <meta name="twitter:image" content="https://anand-sharma-portfolio.vercel.app/Anand-Sharma.webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
